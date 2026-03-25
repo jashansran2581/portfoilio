@@ -1,0 +1,18 @@
+.footer {
+    width: 100vw;
+    height: 4rem;
+    background: linear-gradient(90deg, #0a0a0a, #171717);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 300;
+    font-size: .95rem;
+    color: #ddd;
+    letter-spacing: .3px;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer span {
+    background: linear-gradient(90deg, #98c9ff, #ffe27a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight: 600;
+}

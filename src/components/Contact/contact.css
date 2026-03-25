@@ -1,0 +1,300 @@
+#contactPage {
+    min-height: calc(100vh - 4rem);
+    width: 100vw;
+    max-width: 60rem;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* subtle section entrance */
+#contactPage, #clients, #contact {
+    animation: fadeUp .8s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.contactPageTitle {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg,#ffd85b,#fff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.clientDesc {
+    font-weight: 300;
+    font-size: 1rem;
+}
+
+.clientImgs {
+    margin: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.clientImg {
+    object-fit: cover;
+    width: 150px;
+    height: 150px;
+    min-width: 9rem;
+    margin: auto;
+    padding: 0.25rem;
+    cursor: pointer;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,.25));
+    transform: translateZ(0);
+    transition: transform .25s ease, filter .25s ease;
+}
+.clientImg:hover {
+    transform: scale(1.06) rotate(-1deg);
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+}
+
+#clients { padding: 2rem; }
+
+.contactDesc {
+    padding: 1rem;
+    font-size: medium;
+    font-weight: 300;
+    opacity: .9;
+}
+
+.contactForm {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90vw;
+    max-width: 60rem;
+    gap: 10px;
+}
+
+.name, .email, .msg {
+    font-size: medium;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0.5rem;
+    padding: 0.85rem 1rem;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 0.75rem;
+    background: linear-gradient(180deg,rgba(55,55,55,.9),rgba(40,40,40,.9));
+    outline: none;
+    transition: border .2s, transform .06s;
+}
+.name:focus, .email:focus, .msg:focus {
+    border-color: #6ab9ff;
+    transform: translateY(-1px);
+}
+
+.submitBtn {
+    background: linear-gradient(90deg,#2b8eff,#00d4ff);
+    color: #001018;
+    border: none;
+    border-radius: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 3.5rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 148, 255, .35);
+    transition: transform .12s ease, box-shadow .2s ease, filter .2s;
+}
+.submitBtn:hover { transform: translateY(-2px); }
+.submitBtn:active { transform: translateY(0); filter: brightness(.96); }
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 10px 0 0;
+}
+
+.link {
+    object-fit: cover;
+    height: 36px;
+    width: 36px;
+    margin: 0 0.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.25));
+    transition: transform .2s ease;
+}
+.link:hover { transform: translateY(-2px) scale(1.03); }
+
+/* ── Game Modal Styles (glassmorphism) ─────────────────────────────────── */
+.gameOverlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    background: radial-gradient(1200px 800px at 50% 20%, rgba(255,255,255,.06), rgba(0,0,0,.85));
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.closeGame {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 32px;
+    background: none;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s;
+}
+.closeGame:hover { background: rgba(255,255,255,.08); transform: scale(1.05); }
+
+/* ── Game Containers ───────────────────────────────────────────────────── */
+.gameContainer {
+    background: linear-gradient(180deg,#fff,#f5f7ff);
+    padding: 32px;
+    border-radius: 18px;
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 30px 60px rgba(0,0,0,.25);
+    border: 1px solid rgba(0,0,0,.06);
+    animation: popIn .35s ease both;
+}
+@keyframes popIn { from{opacity:0; transform: translateY(10px) scale(.98);} to{opacity:1; transform:none;} }
+
+.gameContainer h2 { margin-bottom: 12px; }
+
+/* ── Tic Tac Toe ───────────────────────────────────────────────────────── */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 86px);
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+}
+.cell {
+    width: 86px;
+    height: 86px;
+    font-size: 28px;
+    font-weight: 800;
+    cursor: pointer;
+    border-radius: 12px;
+    background: #f1f4ff;
+    border: 1px solid #d6dcff;
+    transition: transform .08s ease, background .2s;
+}
+.cell:hover { background: #e9efff; transform: translateY(-1px); }
+
+/* ── Flip Coin ─────────────────────────────────────────────────────────── */
+.coinResult {
+    font-size: 24px;
+    margin-top: 10px;
+    color: #111;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+.coin {
+    font-size: 4rem;
+    margin: 6px 0 14px;
+    transition: transform 1s;
+}
+.coin.flipping { transform: rotateY(720deg) scale(1.05); }
+
+/* ── Memory Game ──────────────────────────────────────────────────────── */
+.memoryBoard {
+    display: grid;
+    grid-template-columns: repeat(4, 64px);
+    gap: 12px;
+    justify-content: center;
+    margin-top: 15px;
+}
+.memoryCard {
+    width: 64px;
+    height: 64px;
+    font-size: 26px;
+    background: #edf1ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10px;
+    user-select: none;
+    transition: background .25s, transform .08s;
+    border: 1px solid #dfe6ff;
+}
+.memoryCard:hover { transform: translateY(-1px); }
+.memoryCard.flipped {
+    background: #fff;
+    border: 2px solid #007bff;
+}
+
+/* ── Maze Game ────────────────────────────────────────────────────────── */
+.mazeBoard {
+    display: grid;
+    grid-template-columns: repeat(5, 42px);
+    gap: 6px;
+    margin: 15px auto 10px;
+}
+.mazeCell {
+    width: 42px;
+    height: 42px;
+    background: #e8ecf7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border-radius: 6px;
+    border: 1px solid #dbe3f9;
+}
+.mazeCell.player { background: #3b82f6; color: white; }
+.mazeCell.goal { background: #16a34a; color: white; }
+.mazeControls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; margin-top: 6px;
+}
+.mazeControls button {
+    font-size: 24px;
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ── Extra Games (buttons row) ────────────────────────────────────────── */
+.miniGameRow {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 6px 0 12px;
+}
+.miniGameBtn {
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .12s ease, background .2s;
+}
+.miniGameBtn:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+
+/* responsive tweaks */
+@media (max-width: 520px) {
+  .board { grid-template-columns: repeat(3, 76px); }
+  .cell { width: 76px; height: 76px; }
+}

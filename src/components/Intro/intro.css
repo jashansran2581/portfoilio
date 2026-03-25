@@ -1,0 +1,93 @@
+#intro {
+    height: calc(100vh - 4rem);
+    width: 100vw;
+    max-width: 75rem;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+/* animated gradient backdrop */
+#intro::before {
+  content: "";
+  position: absolute; inset: -20%;
+  background: conic-gradient(from 180deg at 50% 50%, #141414, #0d1b2a, #12263a, #141414);
+  filter: blur(90px);
+  animation: swirl 18s linear infinite;
+  z-index: -2;
+}
+@keyframes swirl { to { transform: rotate(1turn); } }
+
+.bg {
+    position: absolute;
+    top: -4rem;
+    right: 0;
+    z-index: -1;
+    object-fit: cover;
+    height: 100vh;
+    opacity: .9;
+    animation: float 8s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) }
+  50%     { transform: translateY(-10px) }
+}
+
+.introContent {
+    height: 100vh;
+    width: 100vw;
+    padding: 2rem;
+    font-size: 3rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hello {
+    font-size: 1.75rem;
+    font-weight: 100;
+    opacity: .9;
+}
+
+.introName {
+    background: linear-gradient(90deg,#ffe27a,#7cc9ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.introPara {
+    font-size: medium;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: .9;
+}
+
+.btn {
+    background: linear-gradient(90deg,#2b8eff,#00d4ff);
+    margin: 1rem 0;
+    padding: 0.9rem 1.6rem;
+    border: none;
+    border-radius: 2rem;
+    color: #001018;
+    font-weight: 700;
+    letter-spacing: .3px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 148, 255, .35);
+    transform: translateZ(0);
+    transition: transform .12s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btnImg {
+    object-fit: cover;
+    margin: 0 0.5rem 0 0;
+    height: 1.1rem;
+    vertical-align: -2px;
+}
+
+@media screen and (max-width:840px) {
+    .bg { right: -10vw }
+    .introContent { font-size: 10vw; }
+    .hello { font-size: 4.5vw; }
+}
+@media screen and (max-width:480px) { .bg { right: -20vw } }

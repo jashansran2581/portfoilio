@@ -1,0 +1,85 @@
+.navbar {
+    background: rgba(0, 0, 0, .75);
+    backdrop-filter: blur(6px);
+    height: 5rem;
+    width: 100vw;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.logo { object-fit: cover; height: 3rem; width: 4rem; border-radius: 8px; }
+
+.desktopMenuListItem {
+    margin: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: color .2s;
+}
+.desktopMenuListItem::after {
+    content:"";
+    position:absolute; left:0; right:0; bottom:-6px; height:3px;
+    background: linear-gradient(90deg,#ffd85b,#7cc9ff);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+}
+.desktopMenuListItem:hover { color: #ffd85b; }
+.desktopMenuListItem:hover::after { transform: scaleX(1); }
+
+.desktopMenuBtn {
+    background: linear-gradient(90deg,#2b8eff,#00d4ff);
+    color: #001018;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+    box-shadow: 0 10px 24px rgba(0, 148, 255, .35);
+    cursor: pointer;
+    transition: transform .12s ease;
+}
+.desktopMenuBtn:hover { transform: translateY(-2px); }
+
+.desktopMenuImg { object-fit: cover; height: 1rem; width: 1rem; margin: 1rem; }
+
+.active { color: #ffd85b; }
+
+.mobMenu { display: none; object-fit: cover; height: 1.8rem; cursor: pointer; }
+
+.navMenu {
+    position: absolute;
+    top: 4rem; right: 2rem; z-index: 11;
+    display: flex; flex-direction: column;
+    padding: 0.5rem;
+    height: fit-content;
+    min-width: 15rem;
+    background: rgb(40, 40, 40);
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    animation: slide .2s ease both;
+}
+@keyframes slide { from{opacity:0; transform: translateY(-6px)} to{opacity:1; transform:none} }
+
+.listItem {
+    color: white;
+    padding: 0.5rem 3rem;
+    margin: 0.25rem;
+    background: rgb(30, 30, 30);
+    border-radius: 10px;
+}
+
+@media screen and (max-width:720px) {
+    .mobMenu { display: flex; }
+    .desktopMenu { display: none; }
+    .desktopMenuBtn { display: none; }
+}
